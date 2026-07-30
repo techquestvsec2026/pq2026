@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>The Ad Break — TechQuest 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    :root {
+      --bg:       #070709;
+      --surface:  #0d0d12;
+      --surface2: #121219;
+      --border:   #1e1e2a;
+      --gold:     #c9a84c;
+      --gold2:    #f0d080;
+      --amber:    #e8923a;
+      --red:      #c0392b;
+      --blue:     #1a6fb0;
+      --teal:     #1a8f6f;
+      --text:     #e8e6df;
+      --muted:    #5a5a70;
+      --dim:      #8a8aa0;
+      --phase1:   #1a6fb0;
+      --phase2:   #1a8f6f;
+
+      /* Safe area for notch phones */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+      --safe-l:   env(safe-area-inset-left, 0px);
+      --safe-r:   env(safe-area-inset-right, 0px);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── film grain overlay ── */
+    .grain {
+      position: fixed; inset: 0; z-index: 1000;
+      pointer-events: none; opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      animation: grain-shift 0.12s steps(1) infinite;
+    }
+    @keyframes grain-shift {
+      0%  { transform: translate(0,0); }
+      10% { transform: translate(-2%,-3%); }
+      20% { transform: translate(3%,1%); }
+      30% { transform: translate(-1%,4%); }
+      40% { transform: translate(2%,-2%); }
+      50% { transform: translate(-3%,2%); }
+      60% { transform: translate(1%,-4%); }
+      70% { transform: translate(-2%,3%); }
+      80% { transform: translate(3%,-1%); }
+      90% { transform: translate(-1%,2%); }
+     100% { transform: translate(2%,-3%); }
+    }
+
+    /* ── letterbox bars ── */
+    .lbox-top, .lbox-bot {
+      position: fixed; left: 0; right: 0;
+      z-index: 500; pointer-events: none; background: #000;
+    }
+    .lbox-top { top: 0; height: max(28px, var(--safe-top)); }
+    .lbox-bot { bottom: 0; height: max(20px, var(--safe-bot)); }
+
+    /* ── cinematic beams ── */
+    .beams {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .beam {
+      position: absolute; top: -20%; width: 1px;
+      height: 120vh;
+      background: linear-gradient(180deg, rgba(201,168,76,.18) 0%, rgba(201,168,76,0) 100%);
+      transform-origin: top center;
+      animation: beam-sway 8s ease-in-out infinite;
+    }
+    .beam:nth-child(1) { left: 20%; animation-delay: 0s; animation-duration: 9s; }
+    .beam:nth-child(2) { left: 50%; animation-delay: -3s; animation-duration: 11s; }
+    .beam:nth-child(3) { left: 80%; animation-delay: -6s; animation-duration: 8s; }
+    @keyframes beam-sway {
+      0%,100% { transform: rotate(-4deg) scaleX(1); opacity: .6; }
+      50%      { transform: rotate(4deg) scaleX(3); opacity: 1; }
+    }
+
+    /* ── vignette ── */
+    .vignette {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,.85) 100%);
+    }
+
+    /* ── nav ── */
+    nav {
+      position: sticky;
+      top: max(28px, var(--safe-top));
+      z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.2rem; height: 52px;
+      background: rgba(7,7,9,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,.12);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: .95rem; font-weight: 700;
+      color: var(--text); text-decoration: none;
+      letter-spacing: .12em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { list-style: none; display: flex; gap: 1.2rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; letter-spacing: .14em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    /* ── hero ── */
+    .hero {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 5rem 1.4rem 3rem;
+      padding-left: max(1.4rem, var(--safe-l));
+      padding-right: max(1.4rem, var(--safe-r));
+      position: relative; overflow: hidden;
+      background: #000;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 30%, rgba(201,168,76,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 70%, rgba(26,111,176,.04) 0%, transparent 50%),
+        linear-gradient(180deg, #000 0%, #050508 60%, #0a0a10 100%);
+    }
+
+    .hero-lines {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg, transparent, transparent 2px,
+        rgba(201,168,76,.012) 2px, rgba(201,168,76,.012) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* Film strip — hidden on very small screens to save space */
+    .film-strip {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 36px;
+      background: #0a0a0a;
+      border-left: 1px solid rgba(201,168,76,.08);
+      overflow: hidden;
+    }
+    .film-strip::before {
+      content: '';
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 60%; transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        180deg, #1a1a1a 0px, #1a1a1a 20px, #0a0a0a 20px, #0a0a0a 30px
+      );
+      animation: strip-scroll 3s linear infinite;
+    }
+    @keyframes strip-scroll { to { transform: translateX(-50%) translateY(30px); } }
+
+    .hero-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); opacity: .8; margin-bottom: 1rem;
+      position: relative; z-index: 1;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 20vw, 12rem);
+      line-height: .88;
+      letter-spacing: .04em;
+      color: var(--text);
+      position: relative; z-index: 1;
+      text-shadow: 0 0 80px rgba(201,168,76,.15);
+    }
+    .hero-title .the { font-size: .38em; color: var(--gold); display: block; letter-spacing: .2em; }
+    .hero-title .break { display: block; }
+
+    /* glitch */
+    .glitch-title { position: relative; display: inline-block; }
+    .glitch-title::before, .glitch-title::after {
+      content: attr(data-text);
+      position: absolute; inset: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: inherit; letter-spacing: inherit;
+      pointer-events: none;
+    }
+    .glitch-title::before {
+      color: #ff4455; animation: g-red 7s steps(1) infinite; opacity: 0; mix-blend-mode: screen;
+    }
+    .glitch-title::after {
+      color: #00e5ff; animation: g-cyan 7s steps(1) infinite; opacity: 0; mix-blend-mode: screen;
+    }
+    @keyframes g-red {
+      0%,11%  { opacity:0; }
+      11.5%   { opacity:.9; transform:translate(-5px,0); clip-path:inset(8% 0 75% 0); }
+      12%     { clip-path:inset(50% 0 35% 0); transform:translate(4px,0); }
+      12.5%   { clip-path:inset(70% 0 10% 0); transform:translate(-3px,1px); }
+      13%     { opacity:0; transform:none; clip-path:none; }
+      52%,52.4%{ opacity:0; }
+      52.5%   { opacity:.85; transform:translate(-4px,1px); clip-path:inset(15% 0 65% 0); }
+      52.8%   { clip-path:inset(40% 0 42% 0); transform:translate(5px,0); }
+      53.1%   { clip-path:inset(72% 0 8% 0); transform:translate(-2px,0); }
+      53.4%   { opacity:0; clip-path:none; }
+      100%    { opacity:0; }
+    }
+    @keyframes g-cyan {
+      0%,11%  { opacity:0; }
+      11.5%   { opacity:.7; transform:translate(5px,-1px); clip-path:inset(20% 0 60% 0); }
+      12%     { clip-path:inset(45% 0 40% 0); transform:translate(-4px,0); }
+      12.5%   { clip-path:inset(68% 0 15% 0); transform:translate(3px,1px); }
+      13%     { opacity:0; transform:none; clip-path:none; }
+      52%,52.4%{ opacity:0; }
+      52.5%   { opacity:.75; transform:translate(4px,0); clip-path:inset(5% 0 80% 0); }
+      52.8%   { clip-path:inset(35% 0 50% 0); transform:translate(-5px,1px); }
+      53.1%   { clip-path:inset(65% 0 20% 0); transform:translate(2px,0); }
+      53.4%   { opacity:0; clip-path:none; }
+      100%    { opacity:0; }
+    }
+
+    .hero-sub {
+      color: rgba(232,230,223,.35);
+      font-size: 1rem; font-weight: 300;
+      max-width: 340px; margin-top: 1.2rem; line-height: 1.8;
+      position: relative; z-index: 1;
+    }
+
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem;
+      position: relative; z-index: 1;
+    }
+    .hero-pill {
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 2px; padding: .3rem .75rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .63rem; letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(232,230,223,.4);
+    }
+    .hero-pill.hl {
+      background: rgba(201,168,76,.12);
+      border-color: rgba(201,168,76,.35);
+      color: var(--gold);
+    }
+
+    .hero-rule {
+      width: 100%; height: 1px; margin-top: 2.5rem;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, rgba(201,168,76,.3) 70%, transparent);
+      position: relative; z-index: 1;
+    }
+
+    /* ── spotlight banner ── */
+    .spotlight-banner {
+      background: linear-gradient(90deg, rgba(201,168,76,.9) 0%, #f0d080 50%, rgba(201,168,76,.9) 100%);
+      padding: 14px 1.4rem;
+      display: flex; align-items: flex-start; gap: .9rem;
+      position: relative; z-index: 1;
+      border-top: 1px solid rgba(240,208,128,.4);
+      border-bottom: 1px solid rgba(240,208,128,.4);
+    }
+    .spotlight-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+    .spotlight-title-sm { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: #1a0a00; letter-spacing: .06em; margin-bottom: .15rem; }
+    .spotlight-sub-sm { font-size: .8rem; font-weight: 400; color: rgba(26,10,0,.6); line-height: 1.55; }
+
+    /* ── tabs ── */
+    .tab-wrap {
+      background: rgba(7,7,9,.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      position: sticky;
+      top: calc(max(28px, var(--safe-top)) + 52px);
+      z-index: 150;
+      backdrop-filter: blur(12px);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tab-wrap::-webkit-scrollbar { display: none; }
+    .tabs { display: flex; min-width: max-content; padding: 0 1rem; }
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      padding: 1rem 1rem; color: var(--muted);
+      position: relative; transition: color .2s; white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .tab-btn::after {
+      content: ''; position: absolute; bottom: 0; left: 1rem; right: 1rem;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transition: transform .25s;
+    }
+    .tab-btn.active { color: var(--gold); }
+    .tab-btn.active::after { transform: scaleX(1); }
+    .tab-btn:hover { color: var(--text); }
+
+    /* ── content area ── */
+    .content {
+      max-width: 860px; margin: 0 auto;
+      padding: 2.5rem 1.4rem 5rem;
+      padding-left: max(1.4rem, var(--safe-l));
+      padding-right: max(1.4rem, var(--safe-r));
+      position: relative; z-index: 1;
+    }
+    .panel { display: none; animation: fadeUp .35s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+    /* ── section label ── */
+    .sec-lbl {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.1rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .sec-lbl::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(201,168,76,.3), transparent);
+    }
+
+    /* ── about lead ── */
+    .about-lead {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem; font-weight: 400;
+      color: rgba(232,230,223,.7);
+      line-height: 1.85;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem; margin-bottom: 1.8rem;
+    }
+    .about-body {
+      font-size: .96rem; font-weight: 300; line-height: 1.95;
+      color: var(--dim); margin-bottom: 2rem;
+    }
+    .about-body strong { font-weight: 600; color: var(--text); }
+
+    /* ── phase grid ── */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem; margin-bottom: 2.2rem;
+    }
+    .phase-card {
+      border-radius: 4px; padding: 1.3rem 1.1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative; overflow: hidden;
+      transition: border-color .25s, transform .25s;
+      /* Tap feedback */
+      -webkit-tap-highlight-color: transparent;
+    }
+    .phase-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--ph);
+    }
+    .phase-card::after {
+      content: attr(data-num);
+      position: absolute; right: .8rem; bottom: .5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; color: var(--ph); opacity: .06;
+      line-height: 1; pointer-events: none;
+    }
+    .phase-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--ph); margin-bottom: .5rem;
+    }
+    .phase-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem; letter-spacing: .06em; color: var(--text); margin-bottom: .35rem;
+    }
+    .phase-marks-badge {
+      display: inline-block; background: var(--ph); color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: .2rem .6rem; border-radius: 2px; margin-bottom: .7rem;
+    }
+    .phase-desc { font-size: .84rem; font-weight: 300; color: var(--dim); line-height: 1.7; }
+
+    /* ── product chips ── */
+    .product-grid { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: .55rem; }
+    .product-chip {
+      border: 1px solid var(--border); border-radius: 2px;
+      padding: .5rem .9rem;
+      font-family: 'Cinzel', serif; font-size: .82rem;
+      cursor: pointer; background: var(--surface); color: var(--dim);
+      transition: all .2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      min-height: 44px; /* Touch target */
+      display: flex; align-items: center;
+    }
+    .product-chip:hover, .product-chip.flipped {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(201,168,76,.06);
+    }
+    .product-hint {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; color: var(--muted); letter-spacing: .06em;
+    }
+
+    /* ── detail table ── */
+    .details-table {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden; margin-bottom: 1rem;
+    }
+    .detail-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .85rem 1.1rem; border-bottom: 1px solid var(--border);
+      gap: .8rem;
+      transition: background .15s;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      flex-shrink: 0;
+    }
+    .detail-value { font-size: .9rem; font-weight: 500; color: var(--text); text-align: right; }
+
+    /* ── info boxes ── */
+    .info-box {
+      background: rgba(232,230,223,.02); border: 1px solid rgba(232,230,223,.07);
+      border-left: 2px solid rgba(232,230,223,.2);
+      border-radius: 3px; padding: .95rem 1.1rem; margin-bottom: .7rem;
+    }
+    .info-box p { font-size: .9rem; font-weight: 300; color: var(--dim); line-height: 1.85; }
+    .info-box p strong { font-weight: 600; color: var(--text); }
+    .info-box.gold-box {
+      background: rgba(201,168,76,.04);
+      border-color: rgba(201,168,76,.2); border-left-color: var(--gold);
+    }
+    .info-box.gold-box p { color: rgba(201,168,76,.85); }
+
+    /* ── phase section header ── */
+    .psh {
+      display: flex; align-items: center; gap: .7rem;
+      margin-bottom: .9rem; margin-top: 2rem;
+    }
+    .psh:first-child { margin-top: 0; }
+    .psh-line { flex: 1; height: 1px; background: var(--border); min-width: 0; }
+    .psh-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ph); white-space: nowrap;
+    }
+    .psh-total {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; letter-spacing: .06em; color: var(--ph);
+    }
+
+    /* ── criteria cards ── */
+    .criteria-list { display: flex; flex-direction: column; gap: .55rem; margin-bottom: .55rem; }
+    .criteria-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1rem 1.1rem;
+      cursor: pointer; transition: border-color .2s, background .2s;
+      position: relative; overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      /* Good touch target */
+      min-height: 44px;
+    }
+    .criteria-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: var(--acc); opacity: 0; transition: opacity .2s;
+    }
+    .criteria-card:hover, .criteria-card.open { border-color: var(--acc); background: var(--surface2); }
+    .criteria-card:hover::before, .criteria-card.open::before { opacity: 1; }
+    .criteria-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .criteria-top-left { flex: 1; min-width: 0; }
+    .criteria-name { font-size: .92rem; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+    .criteria-bar-bg { width: 80px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .criteria-bar-fill { height: 100%; border-radius: 2px; background: var(--acc); opacity: .7; }
+    .criteria-marks {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: .04em; color: var(--acc); min-width: 36px; text-align: right; flex-shrink: 0;
+    }
+    .criteria-desc {
+      font-size: .86rem; font-weight: 300; color: var(--dim);
+      margin-top: .75rem; line-height: 1.8; display: none;
+      animation: fadeUp .2s ease;
+    }
+    .criteria-card.open .criteria-desc { display: block; }
+
+    /* Expand hint */
+    .criteria-card .expand-hint {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .6rem; letter-spacing: .1em; color: var(--muted);
+      margin-top: .4rem; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .criteria-card.open .expand-hint { display: none; }
+
+    /* ── total line ── */
+    .total-line {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1.4rem;
+      background: var(--surface);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 4px; margin: 1.8rem 0 1.4rem;
+      position: relative; overflow: hidden;
+    }
+    .total-line::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--gold), var(--amber));
+    }
+    .total-line-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: .2rem;
+    }
+    .total-split { font-size: .78rem; font-weight: 300; color: var(--muted); }
+    .total-line-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; letter-spacing: .08em; color: var(--gold2);
+      line-height: 1;
+    }
+
+    /* ── grade grid ── */
+    .grade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .grade-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: .85rem 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: border-color .2s;
+    }
+    .grade-card:hover { border-color: rgba(201,168,76,.25); }
+    .grade-range { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .06em; }
+    .grade-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ── spotlight section ── */
+    .spotlight-section {
+      background: var(--surface);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 6px; padding: 1.6rem 1.5rem;
+      margin-top: 1.8rem; position: relative; overflow: hidden;
+    }
+    .spotlight-section::before {
+      content: '★'; position: absolute; right: 1rem; top: .8rem;
+      font-size: 5rem; color: rgba(201,168,76,.05); line-height: 1; pointer-events: none;
+    }
+    .ss-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .ss-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: .06em; color: var(--text); margin-bottom: .7rem;
+    }
+    .ss-body { font-size: .88rem; font-weight: 300; color: var(--dim); line-height: 1.85; margin-bottom: 1rem; }
+    .sc-item { display: flex; align-items: flex-start; gap: .7rem; margin-bottom: .6rem; }
+    .sc-item:last-child { margin-bottom: 0; }
+    .sc-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); margin-top: .55rem; flex-shrink: 0; }
+    .sc-text { font-size: .86rem; font-weight: 300; color: var(--dim); line-height: 1.7; }
+    .sc-text strong { font-weight: 600; color: var(--text); }
+
+    /* ── contact ── */
+    .contact-section {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 2.5rem 1.4rem;
+      padding-left: max(1.4rem, var(--safe-l));
+      padding-right: max(1.4rem, var(--safe-r));
+      position: relative; z-index: 1;
+    }
+    .contact-inner { max-width: 860px; margin: 0 auto; }
+    .contact-lbl {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem;
+    }
+    .contact-title {
+      font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700;
+      color: var(--text); margin-bottom: .4rem;
+    }
+    .contact-sub { font-size: .9rem; font-weight: 300; color: var(--dim); margin-bottom: 1.4rem; line-height: 1.7; }
+    .heads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .7rem; }
+    .head-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 4px; padding: .9rem 1.1rem;
+      transition: border-color .2s;
+    }
+    .head-card:hover { border-color: rgba(201,168,76,.3); }
+    .head-name { font-size: .92rem; font-weight: 600; color: var(--text); margin-bottom: .25rem; }
+    .head-class {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+    }
+
+    footer {
+      background: #000;
+      padding: 1.1rem 1.4rem;
+      padding-left: max(1.4rem, var(--safe-l));
+      padding-right: max(1.4rem, var(--safe-r));
+      padding-bottom: max(1.1rem, var(--safe-bot));
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .4rem;
+      border-top: 1px solid rgba(201,168,76,.1);
+      position: relative; z-index: 1;
+    }
+    .ft-left {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.15);
+    }
+    .ft-right {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); opacity: .6;
+    }
+
+    /* ── scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.vis { opacity: 1; transform: none; }
+
+    /* ── DESKTOP overrides ── */
+    @media (min-width: 680px) {
+      nav { padding: 0 2.5rem; }
+      .hero { min-height: 90svh; padding: 0 3rem 5rem; }
+      .film-strip { width: 52px; }
+      .film-strip::before {
+        background: repeating-linear-gradient(180deg, #1a1a1a 0px, #1a1a1a 28px, #0a0a0a 28px, #0a0a0a 40px);
+      }
+      .hero-eyebrow { font-size: .72rem; letter-spacing: .3em; }
+      .hero-title { font-size: clamp(5rem, 14vw, 12rem); }
+      .hero-sub { font-size: 1.1rem; max-width: 460px; }
+      .hero-pill { font-size: .7rem; padding: .35rem .9rem; }
+
+      .spotlight-banner { padding: 16px 3rem; }
+
+      .tab-wrap { padding: 0 3rem; }
+      .tabs { padding: 0; max-width: 860px; margin: 0 auto; min-width: max-content; }
+      .tab-btn { font-size: .7rem; padding: 1.1rem 1.4rem; }
+      .tab-btn::after { left: 1.4rem; right: 1.4rem; }
+
+      .content { padding: 3.5rem 3rem 6rem; }
+      .about-lead { font-size: 1.15rem; }
+      .about-body { font-size: 1rem; }
+
+      .phase-grid { gap: 1rem; }
+      .phase-card { padding: 1.6rem; }
+      .phase-title { font-size: 1.8rem; }
+
+      .psh-label { font-size: .68rem; }
+      .criteria-marks { font-size: 2.2rem; }
+
+      .total-line-num { font-size: 3rem; }
+      .contact-section { padding: 3rem; }
+      .heads-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+      footer { padding: 1.2rem 3rem; }
+    }
+
+    /* ── VERY SMALL SCREENS ── */
+    @media (max-width: 360px) {
+      .phase-grid { grid-template-columns: 1fr; }
+      .grade-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 17vw; }
+      .film-strip { width: 24px; }
+    }
+
+    /* ── custom cursor ── */
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--gold2);
+      border-radius: 50%;
+      position: fixed; top: -20px; left: -20px;
+      pointer-events: none; z-index: 99999;
+      transform: translate(-50%,-50%);
+      transition: width .15s, height .15s, background .2s;
+    }
+    .cursor-ring {
+      width: 28px; height: 28px;
+      border: 1.5px solid rgba(201,168,76,.7);
+      border-radius: 50%;
+      position: fixed; top: -20px; left: -20px;
+      pointer-events: none; z-index: 99998;
+      transform: translate(-50%,-50%);
+      transition: left .08s ease, top .08s ease, width .2s, height .2s, border-color .2s;
+    }
+    .cursor.hov { width: 16px; height: 16px; background: var(--gold2); }
+    .cursor-ring.hov { width: 40px; height: 40px; border-color: var(--gold2); }
+    @media (pointer: fine) {
+      body { cursor: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- OVERLAYS -->
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="beams">
+  <div class="beam"></div>
+  <div class="beam"></div>
+  <div class="beam"></div>
+</div>
+<div class="lbox-top"></div>
+<div class="lbox-bot"></div>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Tech<span>Quest</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#events" class="active">Events</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="film-strip"></div>
+
+  <p class="hero-eyebrow">TechQuest 2026 &nbsp;·&nbsp; Commerce meets Science</p>
+  <h1 class="hero-title">
+    <span class="the">The</span>
+    <span class="break glitch-title" data-text="AD BREAK">AD BREAK</span>
+  </h1>
+  <p class="hero-sub">Pick a product. Build an ad. Take the stage.</p>
+  <div class="hero-pills">
+    <div class="hero-pill hl">Classes 5 – 12</div>
+    <div class="hero-pill">Solo or Teams up to 6</div>
+    <div class="hero-pill">2 Weeks + Live Pitch Day</div>
+    <div class="hero-pill">100 Marks</div>
+  </div>
+  <div class="hero-rule"></div>
+</div>
+
+<!-- SPOTLIGHT BANNER -->
+<div class="spotlight-banner">
+  <div class="spotlight-icon">🏆</div>
+  <div>
+    <div class="spotlight-title-sm">Closing Ceremony Spotlight</div>
+    <div class="spotlight-sub-sm">The best ad video will be screened live at TechQuest's closing ceremony in front of the entire school, teachers, and guests.</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('about',this)">About</button>
+    <button class="tab-btn" onclick="switchTab('format',this)">Format</button>
+    <button class="tab-btn" onclick="switchTab('marking',this)">Marking</button>
+    <button class="tab-btn" onclick="switchTab('guidelines',this)">Guidelines</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ABOUT -->
+  <div id="panel-about" class="panel active">
+
+    <p class="about-lead reveal">
+      Teams choose any product they believe in — real or imagined — and have two weeks to build an ad that sells it. Then they take the stage and pitch it to the judges.
+    </p>
+    <p class="about-body reveal">
+      <strong>The Ad Break</strong> is where Commerce stream and Science stream collide. Teams pick a product — an app, an AI tool, a clothing brand, a service, anything — and build a video advertisement around it. On event day, they screen their ad in front of a panel of teachers and the Principal, then pitch the product live and answer questions.<br/><br/>
+      The event tests two very different skills at once: the <strong>creative instinct</strong> to make something worth watching, and the <strong>strategic thinking</strong> to stand behind it and sell it. A great ad with no conviction behind it won't win. Neither will a sharp pitch with a forgettable ad.
+    </p>
+
+    <div class="phase-grid reveal">
+      <div class="phase-card" style="--ph:var(--phase1)" data-num="01">
+        <div class="phase-num">Phase 01</div>
+        <div class="phase-title">The Ad</div>
+        <div class="phase-marks-badge">50 Marks</div>
+        <div class="phase-desc">A video ad built over two weeks for a product of the team's choice. Reviewed before the day, then screened live for the judges.</div>
+      </div>
+      <div class="phase-card" style="--ph:var(--phase2)" data-num="02">
+        <div class="phase-num">Phase 02</div>
+        <div class="phase-title">The Pitch</div>
+        <div class="phase-marks-badge">50 Marks</div>
+        <div class="phase-desc">Up to 5 minutes on stage — video first, then a live pitch, followed by questions. Confidence, clarity, and product knowledge matter here.</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="sec-lbl">Sample Products</div>
+      <div class="product-grid">
+        <button class="product-chip" onclick="flipChip(this,0)">"An AI Study Tool"</button>
+        <button class="product-chip" onclick="flipChip(this,1)">"A Clothing Brand"</button>
+        <button class="product-chip" onclick="flipChip(this,2)">"A Food Delivery App"</button>
+        <button class="product-chip" onclick="flipChip(this,3)">"A Website Builder"</button>
+        <button class="product-chip" onclick="flipChip(this,4)">"A Fitness Tracker"</button>
+        <button class="product-chip" onclick="flipChip(this,5)">"An Eco Product"</button>
+      </div>
+      <p class="product-hint" style="margin-top:.5rem">↑ Tap a product to see what a great ad might look like.</p>
+    </div>
+
+  </div>
+
+  <!-- FORMAT -->
+  <div id="panel-format" class="panel">
+
+    <div style="margin-bottom:1.8rem">
+      <div class="psh" style="--ph:var(--phase1)">
+        <span class="psh-label">Phase 01 · The Ad — 2 Weeks</span>
+        <div class="psh-line"></div>
+      </div>
+      <div class="details-table">
+        <div class="detail-row"><span class="detail-label">Timeline</span><span class="detail-value">2 weeks from announcement</span></div>
+        <div class="detail-row"><span class="detail-label">Product Choice</span><span class="detail-value">Team's own — anything goes</span></div>
+        <div class="detail-row"><span class="detail-label">Video</span><span class="detail-value">Mandatory — all formats</span></div>
+        <div class="detail-row"><span class="detail-label">Live Skit</span><span class="detail-value">Optional on event day</span></div>
+        <div class="detail-row"><span class="detail-label">Inspection</span><span class="detail-value">Heads review before the day</span></div>
+        <div class="detail-row"><span class="detail-label">Team Size</span><span class="detail-value">Solo or up to 6</span></div>
+      </div>
+      <div class="info-box">
+        <p>Teams are given two weeks to choose their product, plan their campaign, and produce their ad. There are no restrictions on product type, production style, or tools used. A video is required — creative decisions are entirely the team's own.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="psh" style="--ph:var(--phase2)">
+        <span class="psh-label">Phase 02 · Live Pitch — Up to 5 Min</span>
+        <div class="psh-line"></div>
+      </div>
+      <div class="details-table">
+        <div class="detail-row"><span class="detail-label">Stage Time</span><span class="detail-value">Up to 5 minutes per team</span></div>
+        <div class="detail-row"><span class="detail-label">Part A — The Ad</span><span class="detail-value">Video screened for judges</span></div>
+        <div class="detail-row"><span class="detail-label">Part B — The Pitch</span><span class="detail-value">Live presentation + Q&amp;A</span></div>
+        <div class="detail-row"><span class="detail-label">Judges</span><span class="detail-value">Teachers &amp; Principal</span></div>
+      </div>
+      <div class="info-box" style="margin-bottom:.7rem">
+        <p><strong>Part A — The Ad:</strong> The team's video is screened in front of the judges and the audience. A live skit or performance can accompany it within the 5-minute window.</p>
+      </div>
+      <div class="info-box" style="margin-bottom:.7rem">
+        <p><strong>Part B — The Pitch:</strong> After the ad, the team pitches directly to the judges, who will ask questions about the product, the choices made, and the thinking behind the campaign.</p>
+      </div>
+      <div class="info-box gold-box">
+        <p>✦ &nbsp; Judges evaluate the full live experience — both the video and the pitch together.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MARKING -->
+  <div id="panel-marking" class="panel">
+
+    <div class="psh" style="--ph:var(--phase1)">
+      <span class="psh-label">Phase 01 · The Ad</span>
+      <div class="psh-line"></div>
+      <span class="psh-total">50 pts</span>
+    </div>
+    <div class="criteria-list">
+      <div class="criteria-card" style="--acc:#1a6fb0" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Creativity &amp; Originality</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:100%"></div></div>
+          </div>
+          <span class="criteria-marks">20</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">How fresh and unexpected is the campaign concept? Judges reward teams that go beyond a straightforward product demo — an original angle, a surprising narrative, or a format no one else would have thought of. Safe and predictable ads score lower regardless of production quality.</p>
+      </div>
+      <div class="criteria-card" style="--acc:#2a6496" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Production Quality</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:75%"></div></div>
+          </div>
+          <span class="criteria-marks">15</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">How well-made is the video? Editing, visuals, audio, pacing, and overall finish. Judges assess quality relative to age and resources — a Class 5 team with a well-edited phone video can score just as high as a Class 12 team with professional equipment.</p>
+      </div>
+      <div class="criteria-card" style="--acc:#4a7fa5" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Relevance to Product</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:50%"></div></div>
+          </div>
+          <span class="criteria-marks">10</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">Does the ad actually sell the product? A clever ad that leaves viewers confused about what's being advertised will lose marks here. The product must be clear, and the ad must make a genuine case for it.</p>
+      </div>
+      <div class="criteria-card" style="--acc:#6b94b3" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Impact &amp; Memorability</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:25%"></div></div>
+          </div>
+          <span class="criteria-marks">5</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">Would someone remember this ad? Does it land emotionally, make the audience laugh, think, or feel something? Judges note whether the ad stays with them after the screening ends.</p>
+      </div>
+    </div>
+
+    <div class="psh" style="--ph:var(--phase2); margin-top:1.6rem">
+      <span class="psh-label">Phase 02 · The Pitch</span>
+      <div class="psh-line"></div>
+      <span class="psh-total">50 pts</span>
+    </div>
+    <div class="criteria-list">
+      <div class="criteria-card" style="--acc:#2e7d62" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Clarity of Idea</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:60%"></div></div>
+          </div>
+          <span class="criteria-marks">15</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">Can the team clearly explain what their product is, who it's for, and why it matters? Judges want to see that the team genuinely understands what they've chosen to advertise and can communicate it simply and convincingly.</p>
+      </div>
+      <div class="criteria-card" style="--acc:#3a7a5a" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Confidence &amp; Delivery</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:60%"></div></div>
+          </div>
+          <span class="criteria-marks">15</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">Does the team command the room? Judges look for composure, eye contact, and the ability to speak naturally without reading from notes. Nervous energy is fine — judges want to see genuine presence and engagement.</p>
+      </div>
+      <div class="criteria-card" style="--acc:#4a9a72" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Product Knowledge</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:48%"></div></div>
+          </div>
+          <span class="criteria-marks">12</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">How deeply does the team know their product? Judges will probe — asking about features, target users, competitors, and the decisions behind the campaign. Teams who chose a product they genuinely care about will always outperform those who picked something convenient.</p>
+      </div>
+      <div class="criteria-card" style="--acc:#5ab882" onclick="toggleCard(this)">
+        <div class="criteria-top">
+          <div class="criteria-top-left">
+            <p class="criteria-name">Response to Questions</p>
+            <div class="criteria-bar-bg"><div class="criteria-bar-fill" style="width:32%"></div></div>
+          </div>
+          <span class="criteria-marks">8</span>
+        </div>
+        <p class="expand-hint">Tap to expand ↓</p>
+        <p class="criteria-desc">How well does the team handle judge questions? A strong answer under pressure demonstrates real understanding. Teams that admit what they don't know and respond thoughtfully will score well. Bluffing rarely works.</p>
+      </div>
+    </div>
+
+    <div class="total-line">
+      <div>
+        <div class="total-line-label">Grand Total</div>
+        <div class="total-split">Phase 01: 50 pts &nbsp;+&nbsp; Phase 02: 50 pts</div>
+      </div>
+      <span class="total-line-num">100</span>
+    </div>
+
+    <div class="sec-lbl" style="margin-bottom:.8rem">Grade Bands</div>
+    <div class="grade-grid" style="margin-bottom:0">
+      <div class="grade-card"><span class="grade-range" style="color:var(--gold)">90–100</span><span class="grade-label">Distinction</span></div>
+      <div class="grade-card"><span class="grade-range" style="color:var(--teal)">75–89</span><span class="grade-label">Merit</span></div>
+      <div class="grade-card"><span class="grade-range" style="color:var(--blue)">60–74</span><span class="grade-label">Pass</span></div>
+      <div class="grade-card"><span class="grade-range" style="color:var(--muted)">Below 60</span><span class="grade-label">Participation</span></div>
+    </div>
+
+    <div class="spotlight-section">
+      <div class="ss-label">★ &nbsp; Closing Ceremony Spotlight</div>
+      <div class="ss-title">The Best Ad Takes the Screen</div>
+      <div class="ss-body">The team with the highest combined score will have their video screened at TechQuest's closing ceremony — in front of the entire school, teachers, and guests. The top three teams are awarded ranked positions on stage.</div>
+      <div class="sc-item"><div class="sc-dot"></div><div class="sc-text"><strong>Eligibility:</strong> All teams with a submitted video qualify automatically.</div></div>
+      <div class="sc-item"><div class="sc-dot"></div><div class="sc-text"><strong>Selection:</strong> Highest grand total score across both phases wins 1st place.</div></div>
+      <div class="sc-item"><div class="sc-dot"></div><div class="sc-text"><strong>On the day:</strong> 1st place video is screened at closing. All three ranked teams take the stage.</div></div>
+    </div>
+
+  </div>
+
+  <!-- GUIDELINES -->
+  <div id="panel-guidelines" class="panel">
+
+    <p class="about-lead">A few things to know before you start building your campaign.</p>
+
+    <div class="details-table" style="margin-bottom:1rem">
+      <div class="detail-row"><span class="detail-label">Open To</span><span class="detail-value">Classes 5 – 12</span></div>
+      <div class="detail-row"><span class="detail-label">Team Size</span><span class="detail-value">Solo or up to 6</span></div>
+      <div class="detail-row"><span class="detail-label">Product</span><span class="detail-value">Your choice — real or imagined</span></div>
+      <div class="detail-row"><span class="detail-label">Video</span><span class="detail-value">Mandatory — any format</span></div>
+      <div class="detail-row"><span class="detail-label">Stage Time</span><span class="detail-value">Up to 5 minutes per team</span></div>
+    </div>
+
+    <div class="info-box" style="margin-bottom:.7rem">
+      <p><strong>You choose your product.</strong> There are no restrictions on what you advertise. An app, an AI tool, a clothing line, a food brand, a service — real or entirely made up. The product choice itself is part of your score. Pick something you can sell convincingly.</p>
+    </div>
+    <div class="info-box" style="margin-bottom:.7rem">
+      <p><strong>A video is required.</strong> Every team must produce and submit a video advertisement. Beyond that, you're free to add a live skit, a performance, or a product demo on the day — as long as everything fits within the 5-minute window.</p>
+    </div>
+    <div class="info-box" style="margin-bottom:.7rem">
+      <p><strong>All videos are reviewed before the event.</strong> Event heads will check every submission before the day. This is a content check only — no restrictions on style, length, language choice, or production approach beyond basic decency.</p>
+    </div>
+    <div class="info-box gold-box">
+      <p>✦ &nbsp; Judges are teachers and the Principal. They will watch both the ad and the pitch, and they will ask questions. Know your product, know your campaign, and be ready to stand behind every decision you made.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-lbl">Contact</div>
+    <div class="contact-title">For further details, contact the Event Heads</div>
+    <p class="contact-sub">Reach out to any of the Ad Break event heads from Class 12C for queries about registration, submissions, or the event format.</p>
+    <div class="heads-grid">
+      <div class="head-card"><div class="head-name">Ansh Bhadauria</div><div class="head-class">Class 12C</div></div>
+      <div class="head-card"><div class="head-name">Sristi Gupta</div><div class="head-class">Class 12C</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="ft-left">TechQuest · The Ad Break</span>
+  <span class="ft-right">Classes 5 – 12</span>
+</footer>
+
+<script>
+  /* cursor — always track mouse; CSS (pointer: fine) handles show/hide */
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.phase-card,.criteria-card,.head-card,.detail-row').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.classList.add('hov'); ring.classList.add('hov'); });
+    el.addEventListener('mouseleave', () => { cur.classList.remove('hov'); ring.classList.remove('hov'); });
+  });
+
+  /* tabs */
+  function switchTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+    // Scroll tab into view on mobile
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    triggerReveals();
+  }
+
+  /* product chips */
+  const chipTexts = [
+    "✦ An AI tutor that adapts to how you learn.",
+    "✦ A brand built around slow, sustainable fashion.",
+    "✦ An app that finds food near you in 60 seconds.",
+    "✦ Build a full site without writing a line of code.",
+    "✦ A wearable that tracks your focus, not just steps.",
+    "✦ Everyday products made with zero waste packaging."
+  ];
+  const originals = ['"An AI Study Tool"','"A Clothing Brand"','"A Food Delivery App"','"A Website Builder"','"A Fitness Tracker"','"An Eco Product"'];
+  function flipChip(el, idx) {
+    if (el.classList.contains('flipped')) { el.classList.remove('flipped'); el.textContent = originals[idx]; }
+    else { el.classList.add('flipped'); el.textContent = chipTexts[idx]; }
+  }
+
+  /* criteria toggle */
+  function toggleCard(el) { el.classList.toggle('open'); }
+
+  /* scroll reveal */
+  function triggerReveals() {
+    document.querySelectorAll('.reveal:not(.vis)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight - 40) el.classList.add('vis');
+    });
+  }
+  window.addEventListener('scroll', triggerReveals, { passive: true });
+  triggerReveals();
+
+  /* Prevent double-tap zoom on buttons */
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('touchend', e => e.preventDefault(), { passive: false });
+  });
+</script>
+</body>
+</html>
