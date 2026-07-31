@@ -685,7 +685,7 @@ function renderEvents(events, regs) {
 
     const btn = document.createElement('button');
     btn.className = 'btn-apply';
-    btn.disabled  = true;
+    btn.disabled  = applied;
     btn.textContent = applied ? 'Applied ✓' : 'Apply';
     btn.dataset.event = eventName;
 
@@ -726,7 +726,7 @@ async function applyEvent(btn, eventName) {
   const url = `${API_URL}?path=register&scholarNo=${encodeURIComponent(scholarNo)}&name=${encodeURIComponent(name)}&classSec=${encodeURIComponent(classSec)}&dob=${encodeURIComponent(dob)}&eventName=${encodeURIComponent(eventName)}`;
   
   try {
-    await fetch(url, { redirect: 'follow' });
+    await fetchAPI(url);
     btn.textContent = 'Applied ✓';
     if (statusEl) { statusEl.textContent = '✓ Application submitted'; statusEl.className = 'event-status applied'; }
     appliedEventsCache.push(eventName);
