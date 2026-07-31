@@ -449,8 +449,7 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5) sepi
         <label for="su_class">Class</label>
         <select id="su_class" required>
           <option value="" disabled selected>Select class</option>
-          <option>Class 1</option><option>Class 2</option><option>Class 3</option>
-          <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+          <option>Class 5</option><option>Class 6</option>
           <option>Class 7</option><option>Class 8</option><option>Class 9</option>
           <option>Class 10</option><option>Class 11</option><option>Class 12</option>
         </select>
@@ -600,13 +599,20 @@ async function doStudentLogin(e) {
   msg.innerText = '';
   msg.style.display = 'none';
   
+  const classSec = className + '-' + section;
   sessionStorage.setItem('tq_scholar', scholarNo);
   sessionStorage.setItem('tq_name', name);
-  sessionStorage.setItem('tq_classSec', className + '-' + section);
+  sessionStorage.setItem('tq_classSec', classSec);
   sessionStorage.setItem('tq_dob', dob);
   
   currentStudent = { scholarNo, name, class: className, section, dob };
   sessionStorage.setItem('tq_student', JSON.stringify(currentStudent));
+
+  // Push registration to Google Sheets immediately
+  const url = `${API_URL}?path=register&scholarNo=${encodeURIComponent(scholarNo)}&name=${encodeURIComponent(name)}&classSec=${encodeURIComponent(classSec)}&dob=${encodeURIComponent(dob)}&eventName=Portal%20Registration`;
+  
+  // Do not await fetchAPI here to prevent UI blocking, just fire and forget
+  fetchAPI(url).catch(e => console.warn("Failed to push registration:", e));
   
   setTimeout(() => {
     showDashboard();
