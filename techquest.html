@@ -438,33 +438,7 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5) sepi
         <input type="text" id="su_scholar" placeholder="e.g. 10001" required autocomplete="off" />
       </div>
       
-      <!-- 2. Full Name -->
-      <div class="form-group">
-        <label for="su_name">Full Name</label>
-        <input type="text" id="su_name" placeholder="Your full name" required />
-      </div>
-      
-      <!-- 3. Class -->
-      <div class="form-group">
-        <label for="su_class">Class</label>
-        <select id="su_class" required>
-          <option value="" disabled selected>Select class</option>
-          <option>Class 5</option><option>Class 6</option>
-          <option>Class 7</option><option>Class 8</option><option>Class 9</option>
-          <option>Class 10</option><option>Class 11</option><option>Class 12</option>
-        </select>
-      </div>
-
-      <!-- 4. Section -->
-      <div class="form-group">
-        <label for="su_section">Section</label>
-        <select id="su_section" required>
-          <option value="" disabled selected>Select section</option>
-          <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
-        </select>
-      </div>
-
-      <!-- 5. Date of Birth -->
+      <!-- 2. Date of Birth -->
       <div class="form-group">
         <label for="su_dob">Date of Birth</label>
         <input type="date" id="su_dob" required />
@@ -586,37 +560,52 @@ async function doStudentLogin(e) {
   e.preventDefault();
   
   const scholarNo = document.getElementById('su_scholar').value.trim();
-  const name = document.getElementById('su_name').value.trim();
-  const className = document.getElementById('su_class').value;
-  const section = document.getElementById('su_section').value;
   const dob = document.getElementById('su_dob').value;
   
   const btn = document.getElementById('suBtn');
   const msg = document.getElementById('suMsg');
   
-  btn.innerText = 'Registering...';
+  btn.innerText = 'Verifying...';
   btn.disabled = true;
   msg.innerText = '';
   msg.style.display = 'none';
   
-  const classSec = className + '-' + section;
-  sessionStorage.setItem('tq_scholar', scholarNo);
-  sessionStorage.setItem('tq_name', name);
-  sessionStorage.setItem('tq_classSec', classSec);
-  sessionStorage.setItem('tq_dob', dob);
-  
-  currentStudent = { scholarNo, name, class: className, section, dob };
-  sessionStorage.setItem('tq_student', JSON.stringify(currentStudent));
-
-  // Push registration to Google Sheets immediately
-  const url = `${API_URL}?path=register&scholarNo=${encodeURIComponent(scholarNo)}&name=${encodeURIComponent(name)}&classSec=${encodeURIComponent(classSec)}&dob=${encodeURIComponent(dob)}&eventName=Portal%20Registration`;
-  
-  // Do not await fetchAPI here to prevent UI blocking, just fire and forget
-  fetchAPI(url).catch(e => console.warn("Failed to push registration:", e));
-  
-  setTimeout(() => {
-    showDashboard();
-  }, 500);
+  try {
+    const url = `${API_URL}?path=student/login&scholarNo=${encodeURIComponent(scholarNo)}&dob=${encodeURIComponent(dob)}`;
+    const response = await fetchAPI(url);
+    
+    if (response && response.success) {
+      const profile = response.profile;
+      
+      sessionStorage.setItem('tq_scholar', profile.scholarNo);
+      sessionStorage.setItem('tq_name', profile.name);
+      sessionStorage.setItem('tq_classSec', profile.classSec);
+      sessionStorage.setItem('tq_dob', profile.dob);
+      
+      currentStudent = { 
+        scholarNo: profile.scholarNo, 
+        name: profile.name, 
+        class: profile.classSec, 
+        dob: profile.dob 
+      };
+      sessionStorage.setItem('tq_student', JSON.stringify(currentStudent));
+      
+      btn.innerText = 'Success!';
+      setTimeout(() => {
+        showDashboard();
+      }, 500);
+    } else {
+      msg.innerText = response && response.error ? response.error : 'Invalid credentials. Please check Scholar No and Date of Birth.';
+      msg.style.display = 'block';
+      btn.innerText = 'ENTER TECHQUEST';
+      btn.disabled = false;
+    }
+  } catch(err) {
+    msg.innerText = 'Connection error. Please try again.';
+    msg.style.display = 'block';
+    btn.innerText = 'ENTER TECHQUEST';
+    btn.disabled = false;
+  }
 }
 
 // ── DASHBOARD ──
